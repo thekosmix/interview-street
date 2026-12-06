@@ -24,6 +24,13 @@
 	if(isset($_GET['comment']))
 		$comment = $_GET['comment'];
 		
+	if(!preg_match('#^[a-z]+/$#', $ext) || !preg_match('/^[A-Za-z0-9_]+[.][A-Za-z0-9]+$/', $file)
+		|| ($input_file !== null && !preg_match('/^[A-Za-z0-9_]+[.][A-Za-z0-9]+$/', $input_file))
+		|| (isset($_GET['que_value']) && !preg_match('/^[A-Za-z0-9]+$/', $_GET['que_value'])))
+	{
+		header("Location: index.php?msg=Invalid request");
+		exit;
+	}
 	if(isset($_GET['que_value']))
 	{
 		$que_value = $_GET['que_value'];
